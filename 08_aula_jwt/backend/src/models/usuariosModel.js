@@ -3,22 +3,10 @@ const conexao = require("../config/database/conexao");
 
 async function buscarPorEmail(email) {
     const sql = `
-        SELECT
-            id,
-            cpf,
-            cpfIv,
-            cpfTag,
-            nomeCompleto,
-            dataNascimento,
-            email,
-            telefone,
-            senhaSalt,
-            senhaHash,
-            tipo
+        SELECT *
         FROM usuarios
         WHERE email = ?
     `;
-
     const [resultado] = await conexao.execute(sql, [email]);
 
     return resultado[0];
@@ -61,45 +49,12 @@ async function listarTodos() {
 };
 
 async function criar(dadosUsuario) {
-    const {
-        cpf,
-        cpfIv,
-        cpfTag,
-        nomeCompleto,
-        dataNascimento,
-        email,
-        telefone,
-        senhaSalt,
-        senhaHash
-    } = dadosUsuario;
-
+    const { cpf, cpfIv, cpfTag, nomeCompleto, dataNascimento, email, telefone, senhaSalt, senhaHash } = dadosUsuario;
     const sql = `
-        INSERT INTO usuarios (
-            cpf,
-            cpfIv,
-            cpfTag,
-            nomeCompleto,
-            dataNascimento,
-            email,
-            telefone,
-            senhaSalt,
-            senhaHash
-        )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `;
-
-    const [resultado] = await conexao.execute(sql, [
-        cpf,
-        cpfIv,
-        cpfTag,
-        nomeCompleto,
-        dataNascimento,
-        email,
-        telefone,
-        senhaSalt,
-        senhaHash
-    ]);
-
+            INSERT INTO usuarios ( cpf, cpfIv, cpfTag, nomeCompleto, dataNascimento, email, telefone, senhaSalt, senhaHash)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `;
+    const [resultado] = await conexao.execute(sql, [cpf, cpfIv, cpfTag, nomeCompleto, dataNascimento, email, telefone, senhaSalt, senhaHash]);
     return resultado.insertId;
 };
 
