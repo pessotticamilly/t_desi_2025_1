@@ -2,6 +2,7 @@ const conexao = require("../config/database/conexao");
 
 
 async function buscarPorEmail(email) {
+    console.log("Email:\n", email)
     const sql = `
         SELECT *
         FROM usuarios

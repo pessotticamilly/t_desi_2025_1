@@ -44,7 +44,8 @@ async function login(req, res) {
 
         const usuario = await usuariosModel.buscarPorEmail(email);
 
-        if(usuario) {
+        if(!usuario) {
+            console.log("Primeiro IF")
             return res.status(401).json({
                 erro: "E-mail ou senha incorretos"
             });
@@ -56,6 +57,7 @@ async function login(req, res) {
         });
 
         if(!senhaVerificada) {
+            console.log("Segundo IF")
              return res.status(401).json({
                 erro: "E-mail ou senha incorretos"
             });
